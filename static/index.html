@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b25">
+  <meta name="description" content="Explore New York City Airbnb neighbourhoods and predict listing room types.">
+  <title>NYC / Stay — Room type intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="NYC Stay home">
+        <span class="brand-mark">N<span>Y</span></span>
+        <span class="brand-name">FIELDNOTE <i>/</i> NYC</span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-status"><span></span> MODEL ONLINE</span>
+        <span class="edition">AIRBNB LISTING INTELLIGENCE <b>·</b> 2019</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> NEW YORK CITY · BOROUGH ATLAS</div>
+          <h1>Find your place<br>in the <em>city.</em></h1>
+          <p>Explore the neighbourhoods behind New York’s short-stay market. Shape a listing, then see how the model reads it.</p>
+        </div>
+        <div class="intro-note">
+          <span class="note-index">01 — 05</span>
+          <span>Five boroughs.<br>One city, endlessly different.</span>
+        </div>
+      </section>
+
+      <section class="atlas-card" aria-label="Interactive globe of New York City boroughs">
+        <div class="atlas-topline">
+          <div>
+            <span class="section-kicker">THE BOROUGH ATLAS</span>
+            <h2>New York, in context</h2>
+          </div>
+          <div class="atlas-instructions"><span class="drag-icon">↗</span> DRAG TO EXPLORE <i>·</i> SELECT A BOROUGH</div>
+        </div>
+        <div class="globe-stage">
+          <div class="globe-halo"></div>
+          <div id="globe" aria-label="Interactive 3D globe, showing New York City"></div>
+          <div class="globe-loading" id="globe-loading"><span class="loader-dot"></span> Preparing the atlas</div>
+          <div class="globe-caption">
+            <span class="caption-coordinate">40° 43′ N <b>·</b> 73° 56′ W</span>
+            <span class="caption-place">NEW YORK CITY <b>—</b> USA</span>
+          </div>
+          <div class="globe-legend"><span class="legend-dot"></span> LISTING DENSITY <span class="legend-divider"></span> <span id="borough-count">FIVE BOROUGHS</span></div>
+          <div class="globe-controls" aria-label="Globe controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="reset-view" aria-label="Reset globe view">↺</button>
+          </div>
+        </div>
+        <div class="borough-strip" id="borough-strip" aria-label="Select a borough"></div>
+      </section>
+
+      <section class="workspace">
+        <div class="form-panel">
+          <div class="panel-heading">
+            <div class="step-number">02</div>
+            <div>
+              <span class="section-kicker">LISTING PROFILE</span>
+              <h2>Build a listing</h2>
+            </div>
+            <span class="required-note">ALL FIELDS REQUIRED</span>
+          </div>
+          <form id="prediction-form">
+            <div class="field-grid location-grid">
+              <label class="field field-wide">
+                <span class="field-label">BOROUGH <span>01</span></span>
+                <select id="neighbourhood_group" name="neighbourhood_group" required></select>
+              </label>
+              <label class="field field-wide">
+                <span class="field-label">NEIGHBOURHOOD <span>02</span></span>
+                <select id="neighbourhood" name="neighbourhood" required></select>
+              </label>
+              <label class="field">
+                <span class="field-label">LATITUDE <span>03</span></span>
+                <input id="latitude" name="latitude" type="number" step="0.00001" min="-90" max="90" value="40.72307" required>
+              </label>
+              <label class="field">
+                <span class="field-label">LONGITUDE <span>04</span></span>
+                <input id="longitude" name="longitude" type="number" step="0.00001" min="-180" max="180" value="-73.95568" required>
+              </label>
+            </div>
+
+            <div class="form-divider"><span>LISTING DETAILS</span><i></i></div>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">NIGHTLY PRICE <span>USD</span></span>
+                <div class="input-affix"><b>$</b><input name="price" type="number" min="1" step="1" value="150" required></div>
+              </label>
+              <label class="field">
+                <span class="field-label">MINIMUM STAY <span>NIGHTS</span></span>
+                <input name="minimum_nights" type="number" min="1" step="1" value="2" required>
+              </label>
+              <label class="field">
+                <span class="field-label">TOTAL REVIEWS</span>
+                <input name="number_of_reviews" type="number" min="0" step="1" value="24" required>
+              </label>
+              <label class="field">
+                <span class="field-label">REVIEWS / MONTH</span>
+                <input name="reviews_per_month" type="number" min="0" step="0.01" value="1.2" required>
+              </label>
+              <label class="field">
+                <span class="field-label">HOST LISTINGS <span>COUNT</span></span>
+                <input name="calculated_host_listings_count" type="number" min="0" step="1" value="1" required>
+              </label>
+              <label class="field">
+                <span class="field-label">AVAILABILITY <span>DAYS / YEAR</span></span>
+                <input name="availability_365" type="number" min="0" max="365" step="1" value="180" required>
+              </label>
+            </div>
+            <div class="form-footer">
+              <span class="privacy-note"><span class="tiny-lock">◆</span> PRIVATE BY DESIGN <i>·</i> INPUTS STAY IN THIS SESSION</span>
+              <button class="predict-button" type="submit">
+                <span>Predict room type</span><span class="button-arrow">↗</span>
+              </button>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <aside class="result-panel" aria-live="polite">
+          <div class="result-topline"><span class="section-kicker">MODEL READOUT</span><span class="result-spark">✳</span></div>
+          <div class="result-empty" id="result-empty">
+            <div class="result-orbit"><span></span><i></i><b></b></div>
+            <span class="empty-index">AWAITING INPUT</span>
+            <h2>A good stay<br>starts <em>somewhere.</em></h2>
+            <p>Complete the listing profile to see the room type the model finds most likely.</p>
+          </div>
+          <div class="result-content" id="result-content" hidden>
+            <span class="result-label">MOST LIKELY ROOM TYPE</span>
+            <h2 id="prediction-label">—</h2>
+            <div class="confidence-row"><span>MODEL CONFIDENCE</span><strong id="confidence-value">—</strong></div>
+            <div class="confidence-track"><span id="confidence-bar"></span></div>
+            <div class="probability-list" id="probability-list"></div>
+          </div>
+          <div class="result-foot">
+            <span>NYC AIRBNB CLASSIFIER</span><span>FIELDNOTE <b>№</b> 01</span>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <span>AN EXPLORATION OF THE NYC AIRBNB OPEN DATASET</span>
+        <span>ESTIMATES ARE MODEL OUTPUTS, NOT MARKET ADVICE <b>↗</b></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
