@@ -103,6 +103,10 @@ If PowerShell prevents virtual-environment activation, run Uvicorn directly:
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload
 ```
 
+## Netlify preview
+
+Netlify publishes `static/`, so the application page opens at `/` and its existing `/static/` asset URLs still work. This deploy serves the interface only; it does not run the Python FastAPI app. To use the interactive atlas and get predictions, run Uvicorn as shown above and open the local application URL. The raw dataset and serialized model are not part of the Netlify site's public files.
+
 ## API
 
 ### `GET /`
